@@ -1,93 +1,189 @@
 <!DOCTYPE html>
 <html lang="tr">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{{> head
+  title="Kerem Çalışkan | Software Engineer & Web Tools"
+  description="Yazılım mühendisliği projeleri, Kanban Todo, %100 istemci taraflı web araçları, 3B WebGL oyunlar ve 3B tasarım portföyü."
+}}
 
-    <title></title>
-
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" crossorigin src="/assets/main-BWd0ot3A.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/style-CO4rGcdf.css">
-</head>
 <body>
 
-  <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top py-3">
-      <div class="container">
-          <a class="navbar-brand fw-bold fs-4 text-dark" href="/index.html">Kerem Çalışkan</a>
-  
-          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-              data-bs-target="#navbarNav">
-              <span class="navbar-toggler-icon"></span>
-          </button>
-  
-          <div class="collapse navbar-collapse" id="navbarNav">
-              <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3">
-                  <li class="nav-item">
-                      <a class="nav-link fw-semibold text-dark px-2" href="/products.html">Ürünler</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link fw-semibold text-dark px-2" href="/projects.html">Projeler</a>
-                  </li>
-                  <li class="nav-item">
-                      <a class="nav-link fw-semibold text-dark px-2" href="/print.html">Özel Baskı</a>
-                  </li>
-              </ul>
-              </div>
+  {{> navbar }}
+
+  <main>
+    <section class="hero-section">
+      <div class="container position-relative">
+        <div class="text-center mx-auto" style="max-width: 780px;">
+          <div class="hero-pill mb-3">
+            <i class="bi bi-terminal"></i>
+            <span>Software Engineer • Game Dev, Web Tools &amp; 3D Production</span>
+          </div>
+
+          <h1 class="hero-title mb-3">
+            Dijital Araçlar &amp; <span class="hero-gradient">Fiziksel Üretim</span>
+          </h1>
+
+          <p class="hero-subtitle mx-auto mb-4">
+            C#, Unity 3D ve modern web teknolojileriyle geliştirdiğim projelere, tarayıcıda lokal hafızayla çalışan araçlarıma, 3B WebGL oyun portalıma ve 3B baskı çalışmalarıma tek noktadan ulaşın.
+          </p>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a href="/projects.html" class="btn-accent">
+              <i class="bi bi-code-slash"></i>
+              <span>Projeleri Keşfet</span>
+            </a>
+            <a href="/todo/" class="btn-surface">
+              <i class="bi bi-kanban text-accent"></i>
+              <span>Kanban Todo</span>
+            </a>
+            <a href="/cv.html" class="btn-surface">
+              <i class="bi bi-file-earmark-person"></i>
+              <span>Özgeçmiş / CV</span>
+            </a>
+          </div>
+        </div>
       </div>
-  </nav>
-  <main class="w-100 d-flex flex-column position-relative"
-    style="height: calc(100vh - 78px); background-size: cover; background-position: center; overflow: hidden;">
-    <!--background: radial-gradient(circle, rgba(255, 255, 255, 1) 20%, rgba(255, 255, 255, 0.5) 100%),
-    url('/src/assets/hero-bg.png');-->
+    </section>
 
-    <div class="container d-flex flex-column justify-content-center align-items-center h-100">
+    <section class="container pb-5">
+      <div class="row g-4">
+        <!-- 1. Kanban Todo -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/todo/" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-indigo">
+                <i class="bi bi-kanban"></i>
+              </span>
+              <span class="showcase-badge">Lokal Hafıza • JSON</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Kanban Todo</h2>
+            <p class="text-muted-custom small mb-0">
+              Todo, In Progress ve Completed sütunları arasında Trello tarzı sürükle-bırak destekli, tarayıcı belleğinde çalışan görev panosu.
+            </p>
+            <span class="showcase-link-hint">
+              Panoyu Aç <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
 
-      <div class="text-center w-100" style="max-width: 800px;">
-        <h1 class="display-4 fw-bolder text-dark mb-2">
-          Dijital & Fiziksel <span class="text-primary">Üretim</span>
-        </h1>
-        <p class="text-secondary mb-5 px-md-4 fs-5">
-          Yazılım geliştirme ve 3 boyutlu tasarım alanlarında ürettiğim çalışmalara hoş geldiniz.
-        </p>
+        <!-- 2. Tools Hub -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/tools/" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-emerald">
+                <i class="bi bi-tools"></i>
+              </span>
+              <span class="showcase-badge">5 Web Uygulaması</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Araçlar Portalı</h2>
+            <p class="text-muted-custom small mb-0">
+              DocShield, ImageStudio, MEB BEP, TimeToShare ve Safe5 araçlarını barındıran %100 istemci taraflı çalışma alanı.
+            </p>
+            <span class="showcase-link-hint">
+              Tools Hub'a Git <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- 3. 3D Games Portal -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/games/" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-amber">
+                <i class="bi bi-controller"></i>
+              </span>
+              <span class="showcase-badge">20 WebGL Oyun</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">3B Oyun Portalı</h2>
+            <p class="text-muted-custom small mb-0">
+              Kurulum gerektirmeden tarayıcı üzerinden anında oynanabilen 60 FPS HTML5 / WebGL 3B oyun koleksiyonu.
+            </p>
+            <span class="showcase-link-hint">
+              Oyunlara Geç <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- 4. Projects -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/projects.html" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-sky">
+                <i class="bi bi-braces"></i>
+              </span>
+              <span class="showcase-badge">Portföy</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Projeler</h2>
+            <p class="text-muted-custom small mb-0">
+              Yayınlanan mobil oyunlar, 3B simülasyonlar, playable reklamlar ve yazılım geliştirme çalışmaları.
+            </p>
+            <span class="showcase-link-hint">
+              Projeleri İncele <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- 5. Products -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/products.html" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-indigo">
+                <i class="bi bi-box-seam"></i>
+              </span>
+              <span class="showcase-badge">3B Tasarım</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Ürünler</h2>
+            <p class="text-muted-custom small mb-0">
+              Özgün olarak tasarlanan ve üretilen 3 boyutlu fiziksel ürün kataloğu ve detay görselleri.
+            </p>
+            <span class="showcase-link-hint">
+              Ürünlere Göz At <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
+
+        <!-- 6. Special Print -->
+        <div class="col-md-6 col-lg-4">
+          <a href="/print.html" class="surface-card hover-lift showcase-card">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <span class="showcase-icon showcase-icon-emerald">
+                <i class="bi bi-printer"></i>
+              </span>
+              <span class="showcase-badge">Üretim</span>
+            </div>
+            <h2 class="h5 fw-bold mb-2">Özel Baskı</h2>
+            <p class="text-muted-custom small mb-0">
+              İhtiyaca özel 3 boyutlu modelleme, prototipleme ve baskı hizmeti hakkında bilgiler.
+            </p>
+            <span class="showcase-link-hint">
+              Detayları Gör <i class="bi bi-arrow-right"></i>
+            </span>
+          </a>
+        </div>
       </div>
 
-      <!-- Butonlar Grubu -->
-      <div class="d-flex flex-wrap justify-content-center gap-5">
-
-        <a href="/products.html"
-          class="btn bg-white border shadow-sm rounded-4 d-flex flex-column align-items-center justify-content-center text-dark text-decoration-none hover-lift"
-          style="width: 300px; aspect-ratio: 1.5 / 1;">
-          <i class="bi bi-box-seam display-5 mb-3 text-primary"></i>
-          <span class="fw-bold fs-5">Ürünleri İncele</span>
-        </a>
-
-        <a href="/projects.html"
-          class="btn bg-white border shadow-sm rounded-4 d-flex flex-column align-items-center justify-content-center text-dark text-decoration-none hover-lift"
-          style="width: 300px; aspect-ratio: 1.5 / 1;">
-          <i class="bi bi-code-slash display-5 mb-3 text-primary"></i>
-          <span class="fw-bold fs-5">Projeleri Keşfet</span>
-        </a>
-
-        <a href="/print.html"
-          class="btn bg-white border shadow-sm rounded-4 d-flex flex-column align-items-center justify-content-center text-dark text-decoration-none hover-lift"
-          style="width: 300px; aspect-ratio: 1.5 / 1;">
-          <i class="bi bi-printer display-5 mb-3 text-primary"></i>
-          <span class="fw-bold fs-5">Baskı Hizmeti</span>
-        </a>
-
+      <div class="tech-strip mt-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="small fw-bold text-muted-custom text-uppercase" style="letter-spacing: 0.06em;">
+          Temel Teknolojiler
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <span class="tech-pill">C#</span>
+          <span class="tech-pill">Unity 3D</span>
+          <span class="tech-pill">JavaScript</span>
+          <span class="tech-pill">ASP.NET Core</span>
+          <span class="tech-pill">HTML5 / CSS3</span>
+          <span class="tech-pill">Vite</span>
+          <span class="tech-pill">WebGL</span>
+          <span class="tech-pill">Firebase</span>
+          <span class="tech-pill">Git &amp; GitHub</span>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
+  {{> footer }}
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+{{> head
+  title="Kanban Todo | Kerem Çalışkan"
+  description="Lokal hafızalı, JSON yedeklemeli, sürükle-bırak 3 sütunlu Kanban görev panosu."
+  manifest="/todo/manifest.json"
+  icon="/todo/icon.svg"
+  extraCss="/src/todo.css"
+}}
+
+<body>
+
+  {{> navbar }}
+
+  <main>
+    <div class="todo-app-shell">
+      <section class="board-top-card" aria-label="Pano Kontrolleri">
+        <header class="board-header">
+          <div class="title-area">
+            <button type="button" class="title-btn" id="titleDisplayBtn" title="Pano başlığını düzenle" aria-label="Pano başlığını düzenle">
+              <h1 class="title-heading" id="listTitleText">Yapılacaklar</h1>
+              <i class="bi bi-pencil-square title-edit-icon" aria-hidden="true"></i>
+            </button>
+            <input type="text" class="title-input" id="titleInput" maxlength="80" aria-label="Pano başlığı" hidden />
+          </div>
+
+          <div class="header-controls">
+            <div class="search-box">
+              <i class="bi bi-search search-icon" aria-hidden="true"></i>
+              <input type="text" class="search-input" id="searchInput" placeholder="Kartlarda ara..." autocomplete="off" aria-label="Kartlarda ara" />
+              <button type="button" class="todo-icon-btn search-clear" id="clearSearchBtn" aria-label="Aramayı temizle" title="Aramayı temizle" hidden>
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <button type="button" class="todo-btn" id="exportBtn" title="Panoyu JSON dosyası olarak indir (Ctrl+S)">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              <span>İndir (.json)</span>
+            </button>
+
+            <button type="button" class="todo-btn" id="importBtn" title="JSON kayıt dosyasından yükle">
+              <i class="bi bi-upload" aria-hidden="true"></i>
+              <span>Yükle (.json)</span>
+            </button>
+
+            <input type="file" id="fileInput" accept=".json,application/json" hidden />
+          </div>
+        </header>
+
+        <form class="add-form" id="addForm" aria-label="Yeni görev ekle">
+          <input type="text" class="todo-text-input" id="newTodoInput" placeholder="Yeni görev ekle..." autocomplete="off" aria-label="Yeni görev metni" />
+          <button type="submit" class="todo-btn todo-btn-primary" id="addBtn">Ekle</button>
+        </form>
+      </section>
+
+      <section class="kanban-board" id="kanbanBoard" aria-label="Kanban Panosu">
+        <div class="kanban-col" data-status="todo" id="colTodo">
+          <div class="kanban-col-header">
+            <div class="col-heading-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <button type="button" class="col-title-btn" id="colTitleBtnTodo" data-col-btn="todo" title="Sütun başlığını düzenle">
+                <h2 class="col-title-text" id="colTitleTextTodo">Todo</h2>
+              </button>
+              <input type="text" class="col-title-input" id="colTitleInputTodo" maxlength="40" aria-label="Todo sütun başlığı" hidden />
+              <span class="col-badge" id="colCountTodo">0</span>
+            </div>
+          </div>
+          <div class="kanban-cards" id="cardsTodo" data-status="todo"></div>
+        </div>
+
+        <div class="kanban-col" data-status="in_progress" id="colInProgress">
+          <div class="kanban-col-header">
+            <div class="col-heading-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <button type="button" class="col-title-btn" id="colTitleBtnInProgress" data-col-btn="in_progress" title="Sütun başlığını düzenle">
+                <h2 class="col-title-text" id="colTitleTextInProgress">In Progress</h2>
+              </button>
+              <input type="text" class="col-title-input" id="colTitleInputInProgress" maxlength="40" aria-label="In Progress sütun başlığı" hidden />
+              <span class="col-badge" id="colCountInProgress">0</span>
+            </div>
+          </div>
+          <div class="kanban-cards" id="cardsInProgress" data-status="in_progress"></div>
+        </div>
+
+        <div class="kanban-col" data-status="completed" id="colCompleted">
+          <div class="kanban-col-header">
+            <div class="col-heading-group">
+              <span class="col-dot" aria-hidden="true"></span>
+              <button type="button" class="col-title-btn" id="colTitleBtnCompleted" data-col-btn="completed" title="Sütun başlığını düzenle">
+                <h2 class="col-title-text" id="colTitleTextCompleted">Completed</h2>
+              </button>
+              <input type="text" class="col-title-input" id="colTitleInputCompleted" maxlength="40" aria-label="Completed sütun başlığı" hidden />
+              <span class="col-badge" id="colCountCompleted">0</span>
+            </div>
+            <button type="button" class="col-clear-btn" id="clearCompletedBtn" hidden>Temizle</button>
+          </div>
+          <div class="kanban-cards" id="cardsCompleted" data-status="completed"></div>
+        </div>
+      </section>
+
+      <section class="board-status-bar" aria-label="Pano Özeti">
+        <span id="summaryCountText">0 yapılacak • 0 devam ediyor • 0 tamamlandı</span>
+        <span class="save-status" id="saveStatus">
+          <span class="save-dot" id="saveDot" aria-hidden="true"></span>
+          <span id="saveStatusText">Lokal hafıza aktif</span>
+        </span>
+      </section>
+    </div>
+  </main>
+
+  {{> footer }}
+
+  <div class="drop-overlay" id="dropOverlay" hidden aria-hidden="true">
+    <div class="drop-overlay-box">
+      <div class="drop-overlay-icon" aria-hidden="true">
+        <i class="bi bi-cloud-arrow-up fs-2"></i>
+      </div>
+      <p class="fw-bold fs-5 mb-1">Kayıt dosyasını (.json) yüklemek için bırakın</p>
+      <p class="text-muted-custom small mb-0">Farklı bir cihazdan veya yedekten devam edin</p>
+    </div>
+  </div>
+
+  <div class="todo-modal-backdrop" id="importModal" hidden role="dialog" aria-modal="true" aria-labelledby="importModalTitle" aria-describedby="importModalDesc">
+    <div class="todo-modal-dialog">
+      <h2 class="h5 fw-bold mb-2" id="importModalTitle">Kayıt Dosyası Yüklensin mi?</h2>
+      <p class="text-muted-custom small mb-2" id="importModalDesc"></p>
+      <div class="todo-modal-meta" id="importModalMeta" hidden></div>
+      <div class="todo-modal-actions">
+        <button type="button" class="todo-btn todo-btn-ghost" id="modalCancelBtn">İptal</button>
+        <button type="button" class="todo-btn" id="modalMergeBtn">Mevcutlarla Birleştir</button>
+        <button type="button" class="todo-btn todo-btn-primary" id="modalOverwriteBtn">Üzerine Yaz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/src/todo-ui.js"></script>
+</body>
+
+</html>
