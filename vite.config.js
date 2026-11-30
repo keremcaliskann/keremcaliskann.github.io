@@ -11,7 +11,6 @@ export default defineConfig({
         products: resolve(__dirname, 'products.html'),
         projects: resolve(__dirname, 'projects.html'),
         productDetail: resolve(__dirname, 'product-detail.html'),
-        print: resolve(__dirname, 'print.html'),
         cv: resolve(__dirname, 'cv.html')
       }
     }

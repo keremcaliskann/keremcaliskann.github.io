@@ -45,7 +45,6 @@ keremcaliskann.github.io/
 ├── projects.html                  # Software & game projects
 ├── products.html                  # 3D design & product catalog
 ├── product-detail.html            # Product detail view
-├── print.html                     # Custom 3D print service
 └── cv.html                        # Printable web resume + PDF downloads
 ```
 

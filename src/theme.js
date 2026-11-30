@@ -48,8 +48,10 @@ export function highlightActiveNav() {
   const path = window.location.pathname || '/';
   document.querySelectorAll('.site-nav-link[data-nav-match]').forEach((link) => {
     const pattern = link.getAttribute('data-nav-match');
-    const isMatch = pattern && path.includes(pattern);
-    link.classList.toggle('active', Boolean(isMatch));
+    const isMatch = pattern === 'home'
+      ? (path === '/' || path === '/index.html')
+      : Boolean(pattern && path.includes(pattern));
+    link.classList.toggle('active', isMatch);
     if (isMatch) {
       link.setAttribute('aria-current', 'page');
     } else {
